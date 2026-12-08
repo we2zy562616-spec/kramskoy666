@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Демонстрационный веб-интерфейс учёта страховых случаев">
+  <title>Страховые случаи — панель управления</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#top"><span class="brand-mark">СК</span><span>Страховые случаи</span></a>
+    <span class="demo-label">Демонстрационный интерфейс</span>
+  </header>
+  <main id="top" class="container">
+    <section class="intro">
+      <div>
+        <p class="eyebrow">СИСТЕМА УЧЁТА</p>
+        <h1>Панель страховых случаев</h1>
+        <p class="subtitle">Просматривайте обращения, добавляйте новые случаи и отслеживайте их статус.</p>
+      </div>
+      <button class="primary" id="open-form">＋ Добавить случай</button>
+    </section>
+
+    <section class="stats" aria-label="Сводка">
+      <article class="stat-card"><span>Всего случаев</span><strong id="total-count">0</strong><small>в реестре</small></article>
+      <article class="stat-card"><span>На рассмотрении</span><strong id="pending-count">0</strong><small>ожидают решения</small></article>
+      <article class="stat-card"><span>Одобрено</span><strong id="approved-count">0</strong><small>положительное решение</small></article>
+      <article class="stat-card"><span>Общая сумма</span><strong id="total-amount">0 ₽</strong><small>заявленный ущерб</small></article>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <div><h2>Реестр обращений</h2><p>Список зарегистрированных страховых случаев</p></div>
+        <div class="filters">
+          <input id="search" type="search" placeholder="Поиск по клиенту или номеру" aria-label="Поиск">
+          <select id="status-filter" aria-label="Фильтр по статусу">
+            <option value="all">Все статусы</option><option>На рассмотрении</option><option>Одобрено</option><option>Отклонено</option>
+          </select>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Номер</th><th>Клиент</th><th>Вид страхования</th><th>Дата</th><th>Ущерб</th><th>Статус</th><th></th></tr></thead>
+          <tbody id="claims-body"></tbody>
+        </table>
+        <div class="empty hidden" id="empty-state">Обращений не найдено. Добавьте первый страховой случай.</div>
+      </div>
+    </section>
+    <p class="notice"><strong>Важно:</strong> это демонстрационный веб-интерфейс. Данные сохраняются только в локальном хранилище браузера и не подключены к PostgreSQL или Java-приложению.</p>
+  </main>
+
+  <dialog id="claim-dialog">
+    <form id="claim-form" method="dialog">
+      <div class="dialog-head"><div><p class="eyebrow">НОВОЕ ОБРАЩЕНИЕ</p><h2>Добавить страховой случай</h2></div><button type="button" class="close" id="close-form" aria-label="Закрыть">×</button></div>
+      <label>ФИО клиента<input name="client" required maxlength="80" placeholder="Например, Иванов Иван"></label>
+      <div class="form-grid">
+        <label>Вид страхования<select name="type"><option>Автострахование</option><option>Имущество</option><option>Здоровье</option><option>Путешествия</option></select></label>
+        <label>Сумма ущерба, ₽<input name="amount" type="number" min="0" step="0.01" required placeholder="50000"></label>
+      </div>
+      <label>Дата случая<input name="date" type="date" required></label>
+      <label>Описание<textarea name="description" rows="3" maxlength="300" placeholder="Краткое описание происшествия"></textarea></label>
+      <div class="dialog-actions"><button type="button" class="secondary" id="cancel-form">Отмена</button><button class="primary" type="submit">Сохранить случай</button></div>
+    </form>
+  </dialog>
+  <script src="app.js"></script>
+</body>
+</html>
